@@ -241,25 +241,41 @@ Examples:
 
 🟦 Developer Onboarding Guide
 Covers:
-• 	Installing MCP servers
-• 	Running Cognitive Loop
-• 	Testing run_cycle
-• 	Testing reflect
-• 	Inspecting the Knowledge Graph
-• 	Debugging state node issues
+• 	
+Installing MCP servers
+• 	
+Running Cognitive Loop
+• 	
+Testing run_cycle
+• 	
+Testing reflect
+• 	
+Inspecting the Knowledge Graph
+• 	
+Debugging state node issues
 
 🟦 Cheat Sheet
 Quick reference for:
-• 	MCP calls
-• 	Node types
-• 	Edge types
-• 	State node fields
-• 	Reflection patterns
+• 	
+MCP calls
+• 	
+Node types
+• 	
+Edge types
+• 	
+State node fields
+• 	
+Reflection patterns
 
 🟦 Whitepaper Overview
 A high‑level conceptual document explaining:
-• 	Why cognitive loops matter
-• 	Why knowledge graphs are essential
-• 	How autonomy emerges
-• 	How nightly cycles maintain the system
-• 	How multi‑agent orchestration creates expressive behavior
+• 	
+Why cognitive loops matter
+• 	
+Why knowledge graphs are essential
+• 	
+How autonomy emerges
+• 	
+How nightly cycles maintain the system
+• 	
+How multi‑agent orchestration creates expressive behavior
