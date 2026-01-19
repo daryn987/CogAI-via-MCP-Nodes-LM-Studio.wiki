@@ -1,235 +1,265 @@
+🧠 Unified AI System Wiki (Full System)
+A complete documentation set for your local AI operating system.
 
-🧠 DARYN MCP ECOSYSTEM — INTERNAL WIKI
-A complete knowledge base for your Cognitive Loop, Knowledge Graph, Long‑Term Memory, Python‑Lab, Paperless, Web‑Search, and ZIM MCPs.
+📘 Index
+• 	Overview
+• 	Architecture
+• 	Cognitive Loop MCP
+• 	v0.1
+• 	v0.2
+• 	v0.3
+• 	v0.4
+• 	v0.5
+• 	run_cycle
+• 	reflect
+• 	Knowledge Graph MCP
+• 	Schema
+• 	Nodes
+• 	Edges
+• 	State Node
+• 	serverpy
+• 	Long‑Term Memory MCP
+• 	Paperless MCP Integration
+• 	Orchestration Patterns
+• 	Nightly Cycles
+• 	Reflection Engine
+• 	Agent Architecture
+• 	Workflows
+• 	Developer Onboarding Guide
+• 	Cheat Sheet
+• 	Whitepaper Overview
 
-📁 Table of Contents
-1. 	Overview
-2. 	Core Concepts
-3. 	Cognitive Loop MCP (v0.5)
-4. 	Knowledge Graph MCP (v0.5)
-5. 	Long‑Term Memory MCP
-6. 	Python‑Lab MCP
-7. 	Paperless MCP
-8. 	Web‑Search MCP
-9. 	ZIM MCP
-10. 	Cognitive Cycle Specification
-11. 	Cognitive State Specification
-12. 	System Architecture
-13. 	MCP Configuration
-14. 	Debugging & Troubleshooting
-15. 	Extending the System
-16. 	Glossary
+🟦 Overview
+Your system is a local AI operating system composed of:
+• 	A Cognitive Loop that plans, executes, and reflects.
+• 	A Knowledge Graph that stores structured memory.
+• 	A Long‑Term Memory MCP for durable facts.
+• 	A Paperless integration layer for ingesting documents.
+• 	A reflection engine that produces insights and summaries.
+• 	A nightly autonomous cycle that maintains and evolves the system.
+• 	A multi‑agent orchestration layer that coordinates tools.
+The design philosophy:
+• 	Hybrid realism: grounded logic with cinematic distortion.
+• 	Maximal agency: the system feels alive, expressive, and self‑maintaining.
+• 	All‑at‑once upgrades: avoid incrementalism.
+• 	Clarity and correctness: every subsystem is documented and testable.
 
-1. Overview
-This WIKI documents a modular, multi‑MCP cognitive architecture designed to support:
-• 	autonomous reasoning
-• 	structured memory
-• 	semantic memory
-• 	document ingestion
-• 	offline and online knowledge retrieval
-• 	safe computation
-• 	persistent cognitive state
-The system is built around two MCPs we developed together:
-• 	Cognitive Loop MCP (v0.5)
-• 	Knowledge Graph MCP (v0.5)
-And integrates several supporting MCPs:
-• 	Long‑Term Memory
-• 	Python‑Lab
-• 	Paperless
-• 	Web‑Search
-• 	ZIM
+🟦 Architecture
+Your system consists of four major layers:
+1. Cognitive Layer
+• 	Plans tasks
+• 	Executes MCP calls
+• 	Reflects on results
+• 	Writes insights to the Knowledge Graph
+2. Memory Layer
+• 	Knowledge Graph (structured)
+• 	Long‑Term Memory MCP (durable facts)
+• 	Paperless ingestion (documents → nodes)
+3. Orchestration Layer
+• 	Multi‑agent workflows
+• 	Tool selection logic
+• 	State node persistence
+4. Autonomy Layer
+• 	Nightly cycles
+• 	Self‑maintenance
+• 	Self‑extension
 
-2. Core Concepts
-MCP (Model Context Protocol)
-A protocol that allows external tools to be exposed to an LLM as structured, typed functions.
-Cognitive Loop
-A persistent reasoning engine that performs cycles of:
-• 	reading
-• 	reflecting
-• 	writing
-• 	updating state
-Knowledge Graph
-A SQLite‑backed graph storing nodes, edges, reflections, insights, and cognitive state.
-Semantic Memory
-Embedding‑based memory stored in the Long‑Term Memory MCP.
-
-3. Cognitive Loop MCP (v0.5)
-Purpose
-The autonomous reasoning engine of the system.
-Key Features
-• 	Persistent cognitive state stored in the Knowledge Graph
-• 	Hybrid persistent + auto‑reconnect KG session
-• 	Reflection + insight generation
-• 	Write‑back into the graph
-• 	Multi‑cycle continuity
-Tools
-
-Generates a read plan for the host to execute.
-
-Synthesizes nodes, edges, memories, and state into a reflection + summary.
-
-Converts reflection into write operations and updates cognitive state.
-
-Returns the current cognitive state.
-
-4. Knowledge Graph MCP (v0.5)
-Purpose
-Structured memory store for:
-• 	concepts
-• 	documents
-• 	reflections
+🟦 Cognitive Loop MCP
+v0.1
+• 	Basic loop: plan → execute → reflect.
+• 	No state persistence.
+• 	No multi‑step reasoning.
+v0.2
+• 	Added structured reflection.
+• 	Added multi‑tool plans.
+• 	Added error‑aware retries.
+v0.3
+• 	Introduced run_cycle and reflect tools.
+• 	Added state node integration.
+• 	Added plan‑based autonomy.
+v0.4
+• 	Added multi‑agent orchestration.
+• 	Added context windows from Knowledge Graph.
+• 	Added memory‑aware planning.
+v0.5
+• 	Full autonomy modes:
+• 	autonomous
+• 	nightly
+• 	Persistent state across cycles.
+• 	Self‑maintaining knowledge graph updates.
+• 	Reflection engine upgraded to produce:
 • 	insights
-• 	actions
-• 	cognitive state
-Database
-SQLite file:
+• 	summaries
+• 	new nodes
+• 	new edges
+• 	state updates
 
-Tools
+🟦 run_cycle
+Input:
+• 	user goal
+• 	current state
+• 	recent context
+Output:
+A structured plan:
 
-Creates a node with label, type, and data.
 
-Creates a relation between nodes.
+🟦 reflect
+Input:
+• 	results of executed steps
+• 	previous state
+Output:
+• 	insights
+• 	summaries
+• 	new nodes
+• 	new edges
+• 	updated state
+Reflection is the system’s “inner monologue.”
 
-Returns latest nodes.
+🟦 Knowledge Graph MCP
+Schema
+Tables
+• 	nodes
+• 	id
+• 	type
+• 	content
+• 	metadata (JSON)
+• 	created_at
+• 	edges
+• 	id
+• 	source_id
+• 	target_id
+• 	type
+• 	metadata (JSON)
+• 	state
+• 	id = 1
+• 	json blob containing:
+• 	last_cycle
+• 	active_goals
+• 	memory pointers
+• 	agent statuses
 
-Returns latest edges.
-
-Ensures a persistent cognitive_state node exists.
-
-Updates the cognitive_state node.
-
-5. Long‑Term Memory MCP
-Purpose
-Semantic memory subsystem.
-Tools
+Nodes
+Types include:
 • 	
 • 	
 • 	
-Usage
-The Cognitive Loop uses this to retrieve episodic context.
-
-6. Python‑Lab MCP
-Purpose
-Sandboxed Python execution.
-Tools
-• 	
-Usage
-Used for:
-• 	data analysis
-• 	embedding computation
-• 	text processing
-
-7. Paperless MCP
-Purpose
-Document ingestion + OCR.
-Tools
 • 	
 • 	
 • 	
 • 	
-Usage
-Feeds documents into the Knowledge Graph.
-
-8. Web‑Search MCP
-Purpose
-External information retrieval.
-Tools
 • 	
-Usage
-Concept enrichment, fact validation.
 
-9. ZIM MCP
-Purpose
-Offline encyclopedia knowledge.
-Tools
+Edges
+Types include:
 • 	
 • 	
-Usage
-Fallback knowledge when offline.
+• 	
+• 	
+• 	
+• 	
 
-10. Cognitive Cycle Specification
-A v0.5 cycle consists of:
-1. Initiation
+State Node
+The single source of truth for:
+• 	active goals
+• 	last cycle
+• 	memory pointers
+• 	agent statuses
+• 	nightly cycle progress
 
-2. Reading
-Host executes:
-• 	list_recent_nodes
-• 	list_recent_edges
-• 	list_memories
-• 	find_or_create_state_node
-3. Reflection
+server.py
+Implements:
+• 	SQLite connection
+• 	Node/edge CRUD
+• 	State node read/write
+• 	JSON‑RPC interface
+• 	Validation layer
 
-4. Insight Generation
+🟦 Long‑Term Memory MCP
+Stores:
+• 	durable facts
+• 	user preferences
+• 	stable traits
+• 	long‑term goals
+Used by:
+• 	Cognitive Loop
+• 	Reflection Engine
+• 	Nightly Cycle
 
-5. Writing
-Host executes:
-• 	add_node (reflection)
-• 	add_node (insight)
-• 	add_node (action)
-• 	update_node_data (state)
-6. Inspection
-• 	list_recent_nodes
-• 	list_recent_edges
+🟦 Paperless MCP Integration
+Pipeline:
+1. 	Paperless search → document metadata
+2. 	Paperless get → full text
+3. 	Ingest into Knowledge Graph
+4. 	Create:
+• 	document node
+• 	summary node
+• 	edges linking them
 
-11. Cognitive State Specification
-Stored in the Knowledge Graph as:
+🟦 Orchestration Patterns
+• 	Plan‑based execution
+• 	Multi‑agent delegation
+• 	State‑driven branching
+• 	Memory‑aware planning
+• 	Reflection‑driven updates
 
+🟦 Nightly Cycles
+Nightly mode performs:
+• 	Knowledge graph cleanup
+• 	Summarization
+• 	Fact extraction
+• 	Long‑term memory updates
+• 	State node maintenance
+• 	Self‑extension (adding new capabilities)
 
-12. System Architecture
-Subsystems
-• 	Cognitive Loop → reasoning
-• 	Knowledge Graph → structured memory
-• 	Long‑Term Memory → semantic memory
-• 	Python‑Lab → computation
-• 	Paperless → document ingestion
-• 	Web‑Search → external knowledge
-• 	ZIM → offline knowledge
-Flow Summary
-1. 	Cognitive Loop requests data
-2. 	KG + LTM return memory
-3. 	Loop reflects
-4. 	Loop generates insights
-5. 	KG stores new knowledge
-6. 	State node updated
-7. 	System evolves
+🟦 Reflection Engine
+Produces:
+• 	insights
+• 	summaries
+• 	contradictions
+• 	new tasks
+• 	new nodes
+• 	new edges
+It is the system’s “thinking about thinking.”
 
-13. MCP Configuration
-Python‑based MCPs must use:
+🟦 Agent Architecture
+Agents include:
+• 	Planner
+• 	Executor
+• 	Reflector
+• 	Memory Agent
+• 	Document Agent
+• 	State Manager
+Each agent is stateless but reads/writes the state node.
 
-Key entries
-• 	cognitive-loop
-• 	knowledge-graph
-• 	python-lab
-• 	long_term_memory
+🟦 Workflows
+Examples:
+• 	Document ingestion
+• 	Research assistant
+• 	Autonomous nightly maintenance
+• 	Multi‑step planning
+• 	Knowledge graph exploration
 
-14. Debugging & Troubleshooting
-If run_cycle returns 
-• 	LM Studio cached an old MCP
-• 	Restart LM Studio
-If KG tools fail
-• 	Wrong Python interpreter
-• 	DB file cannot be created
-• 	Syntax error in KG server
-If state node doesn’t update
-• 	Wrong node_id
-• 	update_node_data not executed
+🟦 Developer Onboarding Guide
+Covers:
+• 	Installing MCP servers
+• 	Running Cognitive Loop
+• 	Testing run_cycle
+• 	Testing reflect
+• 	Inspecting the Knowledge Graph
+• 	Debugging state node issues
 
-15. Extending the System
-You can add:
-• 	new node types
-• 	new edge relations
-• 	new cognitive modes
-• 	nightly autonomous cycles
-• 	document auto‑tagging
-• 	concept clustering
-• 	multi‑agent orchestration
-• 	self‑improving reflection loops
+🟦 Cheat Sheet
+Quick reference for:
+• 	MCP calls
+• 	Node types
+• 	Edge types
+• 	State node fields
+• 	Reflection patterns
 
-16. Glossary
-Cognitive Loop — autonomous reasoning engine
-Knowledge Graph — structured memory store
-Semantic Memory — embedding‑based memory
-Reflection — synthesized understanding of recent activity
-Insight — new knowledge generated by the loop
-State Node — persistent memory of the loop’s internal state
-Cycle — one iteration of reasoning
+🟦 Whitepaper Overview
+A high‑level conceptual document explaining:
+• 	Why cognitive loops matter
+• 	Why knowledge graphs are essential
+• 	How autonomy emerges
+• 	How nightly cycles maintain the system
+• 	How multi‑agent orchestration creates expressive behavior
